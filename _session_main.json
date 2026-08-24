@@ -1,0 +1,12 @@
+﻿{
+    "tag":  "main",
+    "session_id":  "c785ec74-a7d3-4853-af17-e71a985d7acb",
+    "jsonl":  "C:\\Users\\lacsa\\.claude\\projects\\D--go-data-claude-run-bug648-gasheader03-main\\c785ec74-a7d3-4853-af17-e71a985d7acb.jsonl",
+    "exit_code":  {
+                      "value":  0,
+                      "PSComputerName":  "localhost",
+                      "RunspaceId":  "05b8cbad-fefb-479b-a3b6-455ad2c04c47",
+                      "PSShowComputerName":  false
+                  },
+    "out":  "D:\\go-data-claude-run\\bug648-gasheader03-main\\_claude_main.out.txt"
+}

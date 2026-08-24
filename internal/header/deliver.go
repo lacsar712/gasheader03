@@ -5,13 +5,24 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"time"
 )
 
 func PostOutbound(ctx context.Context, endpoint string, payload []byte) error {
-	client := &http.Client{Timeout: 3 * time.Second}
-	req, err := http.NewRequest(http.MethodPost, endpoint, bytes.NewReader(payload))
+	transport := &http.Transport{
+		// DialContext threads the request ctx into connection establishment:
+		// a canceled upstream ctx aborts the dial and, on an established
+		// connection, the transport tears down the TCP socket so the read
+		// does not drift to Client.Timeout.
+		DialContext: (&net.Dialer{Timeout: 3 * time.Second}).DialContext,
+	}
+	client := &http.Client{
+		Timeout:   3 * time.Second,
+		Transport: transport,
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint, bytes.NewReader(payload))
 	if err != nil {
 		return err
 	}
